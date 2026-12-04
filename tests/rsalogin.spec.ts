@@ -46,11 +46,15 @@ test.describe.serial("Register & Login flow", () => {
       .fill("Pass@1234");
     await page.getByRole("button", { name: "Login" }).click();
 
+    // Using Promise to handle new page
     const [newPage] = await Promise.all([
       context.waitForEvent("page"),
       page.getByRole("link", { name: "Meet Rahul Shetty in person" }).click(),
     ]);
     await newPage.waitForLoadState();
-    await expect(newPage.getByAltText("Rahul Shetty Academy")).toBeVisible();
+    await expect(newPage.getByRole("link", { name: "Home" })).toBeVisible();
+    console.log(
+      `Retrieved value is: ${await newPage.getByRole("link", { name: "Home" }).innerText()}`,
+    );
   });
 });
