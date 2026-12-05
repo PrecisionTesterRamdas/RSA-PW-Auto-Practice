@@ -3,7 +3,9 @@ import { test, expect } from "@playwright/test";
 const email = "ram1796475085497@gmail.com";
 const productToBuy = "ZARA COAT 3";
 test("login", async ({ page }) => {
-  await page.goto("https://rahulshettyacademy.com/client/#/auth/login");
+  await page.goto("https://rahulshettyacademy.com/client/#/auth/login", {
+    waitUntil: "domcontentloaded",
+  });
   await page.getByRole("textbox", { name: "email@example.com" }).fill(email);
   await page
     .getByRole("textbox", { name: "enter your passsword" })
@@ -43,5 +45,12 @@ test("login", async ({ page }) => {
     .getByRole("combobox")
     .first()
     .selectOption({ value: "10" });
+
+  await page
+    .locator(".field")
+    .filter({ hasText: "Expiry Date" })
+    .getByRole("combobox")
+    .last()
+    .selectOption("31");
   await page.pause();
 });
