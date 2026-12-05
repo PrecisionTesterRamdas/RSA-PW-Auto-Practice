@@ -21,6 +21,27 @@ test("login", async ({ page }) => {
     page.getByRole("alert", { name: "Product Added To Cart" }),
   ).toBeVisible();
   console.log(
-    await page.getByRole("alert", { name: "Product Added To Cart" }).innerText(),
+    await page
+      .getByRole("alert", { name: "Product Added To Cart" })
+      .innerText(),
   );
+  await page.locator('button[routerlink="/dashboard/cart"]').click();
+  await expect(
+    page.locator(".cartSection").filter({ hasText: productToBuy }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Checkout" }).click();
+
+  await page
+    .locator(".field")
+    .filter({ hasText: "Credit Card Number " })
+    .getByRole("textbox")
+    .fill("1234 2345 2345 1234");
+
+  await page
+    .locator(".field")
+    .filter({ hasText: "Expiry Date " })
+    .getByRole("combobox")
+    .first()
+    .selectOption({ value: "10" });
+  await page.pause();
 });
